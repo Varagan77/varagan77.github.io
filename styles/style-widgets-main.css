@@ -1,0 +1,92 @@
+/*
+┌──────────────────────────────────────────────────────────────┐
+│ FILE:      style-widgets-main.css                            │
+│ PURPOSE:   the right-hand panel: clock, weather and sys-info │
+│            widgets                                           │
+│ LOADED BY: index.html, after style-icons-main.css            │
+│ USES:      --WIDGET_WIDTH, --WIDGET_FADE, --ACCENT,          │
+│            --ACCENT_DIM, --BG_3, --TEXT_MUTED                │
+│ PROVIDES:  #widgets, .widget, .weather-ico (used by          │
+│            script-loadWeather-main.js)                       │
+└──────────────────────────────────────────────────────────────┘
+*/
+
+/*
+┌──────────────────────────────────────────────────────────────┐
+│ CONFIG                                                       │
+└──────────────────────────────────────────────────────────────┘
+*/
+:root {
+  --WIDGET_BG:         rgba(8,5,0,0.92);
+  --WIDGET_FADE_TIME:  0.45s;
+  --WEATHER_ICON_SIZE: 32px;
+  --WEATHER_TEMP_SIZE: 28px;
+}
+
+/*
+┌──────────────────────────────────────────────────────────────┐
+│ PANEL                                                        │
+└──────────────────────────────────────────────────────────────┘
+*/
+#widgets {
+  position: absolute; top: 16px; right: 16px;
+  display: flex; flex-direction: column; gap: 12px;
+  z-index: 5; width: var(--WIDGET_WIDTH);
+  opacity: var(--WIDGET_FADE);
+  transition: opacity var(--WIDGET_FADE_TIME) ease;
+}
+#widgets:hover { opacity: 1; }
+.widget {
+  background: var(--WIDGET_BG); border: 1px solid var(--ACCENT_DIM); padding: 10px 12px;
+}
+.widget-title {
+  font-size: 9px; color: var(--TEXT_MUTED); letter-spacing: 2px;
+  margin-bottom: 8px; border-bottom: 1px solid var(--BG_3); padding-bottom: 4px;
+}
+
+/*
+┌──────────────────────────────────────────────────────────────┐
+│ CLOCK                                                        │
+└──────────────────────────────────────────────────────────────┘
+*/
+#clock-canvas { display: block; margin: 0 auto; }
+
+/*
+┌──────────────────────────────────────────────────────────────┐
+│ WEATHER                                                      │
+└──────────────────────────────────────────────────────────────┘
+*/
+#weather-main { text-align: center; }
+#w-loading    { font-size: 10px; color: var(--TEXT_MUTED); }
+#w-icon       { font-size: 22px; margin-bottom: 4px; }
+#w-temp       { font-size: var(--WEATHER_TEMP_SIZE); color: var(--ACCENT); line-height: 1; }
+#w-unit       { font-size: 11px; color: var(--TEXT_MUTED); }
+#w-hi-lo      { font-size: 9px;  color: var(--TEXT_MUTED); margin-top: 6px; }
+#w-city       { font-size: 9px;  color: var(--ACCENT_DIM); margin-top: 2px; }
+#w-hint       { font-size: 8px;  color: var(--TEXT_MUTED); margin-top: 4px; }
+#w-hint:empty { display: none; }
+#weather-widget.ask       { cursor: pointer; }
+#weather-widget.ask:hover { border-color: var(--ACCENT); }
+
+.weather-ico {
+  width: var(--WEATHER_ICON_SIZE);
+  height: var(--WEATHER_ICON_SIZE);
+  margin: 0 auto 4px;
+  background-color: var(--ACCENT);
+  -webkit-mask-image: var(--ICON_URL);
+  mask-image: var(--ICON_URL);
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  image-rendering: pixelated;
+}
+
+/*
+┌──────────────────────────────────────────────────────────────┐
+│ SYS INFO                                                     │
+└──────────────────────────────────────────────────────────────┘
+*/
+#sysinfo { font-size: 10px; color: var(--TEXT_MUTED); line-height: 1.9; }

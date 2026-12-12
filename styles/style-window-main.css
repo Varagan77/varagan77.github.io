@@ -1,0 +1,82 @@
+/*
+┌──────────────────────────────────────────────────────────────┐
+│ FILE:      style-window-main.css                             │
+│ PURPOSE:   the draggable .exe windows: frame, title bar,     │
+│            buttons, body, resize corner                      │
+│ LOADED BY: index.html, after style-widgets-main.css          │
+│ USES:      --WIN_BG, --ACCENT, --ACCENT_DIM, --BG, --BG_2,   │
+│            --FONT                                            │
+│ PROVIDES:  .win, .win-bar, .wbtn, .win-body, .resize-br      │
+└──────────────────────────────────────────────────────────────┘
+*/
+
+/*
+┌──────────────────────────────────────────────────────────────┐
+│ CONFIG                                                       │
+└──────────────────────────────────────────────────────────────┘
+*/
+:root {
+  --WINDOW_MIN_WIDTH:       320px;
+  --WINDOW_BAR_HEIGHT:      26px;
+  --WINDOW_BODY_MAX_HEIGHT: 420px;
+  --WINDOW_BUTTON_HOVER:    rgba(0,0,0,0.2);
+  --WINDOW_CLOSE_HOVER:     #c0392b;
+  --WINDOW_CLOSE_TEXT:      #fff;
+}
+
+/*
+┌──────────────────────────────────────────────────────────────┐
+│ FRAME                                                        │
+└──────────────────────────────────────────────────────────────┘
+*/
+.win {
+  position: absolute; display: none;
+  background: var(--WIN_BG); border: 1px solid var(--ACCENT_DIM);
+  z-index: 100; min-width: var(--WINDOW_MIN_WIDTH);
+}
+.win.show    { display: block; }
+.win.focused { border-color: var(--ACCENT); }
+
+/*
+┌──────────────────────────────────────────────────────────────┐
+│ TITLE BAR AND BUTTONS                                        │
+└──────────────────────────────────────────────────────────────┘
+*/
+.win-bar {
+  background: var(--ACCENT); color: var(--BG);
+  padding: 0 0 0 10px; display: flex; align-items: center;
+  height: var(--WINDOW_BAR_HEIGHT); cursor: move; user-select: none;
+  font-size: 11px; font-weight: bold; letter-spacing: 0.5px; font-family: var(--FONT);
+}
+.win-bar-btns { margin-left: auto; display: flex; height: 100%; }
+.wbtn {
+  width: var(--WINDOW_BAR_HEIGHT); height: var(--WINDOW_BAR_HEIGHT); border: none;
+  background: transparent; color: var(--BG);
+  font-size: 13px; cursor: pointer; font-family: var(--FONT);
+  display: flex; align-items: center; justify-content: center;
+}
+.wbtn:hover       { background: var(--WINDOW_BUTTON_HOVER); }
+.wbtn.close:hover { background: var(--WINDOW_CLOSE_HOVER); color: var(--WINDOW_CLOSE_TEXT); }
+
+/*
+┌──────────────────────────────────────────────────────────────┐
+│ BODY                                                         │
+└──────────────────────────────────────────────────────────────┘
+*/
+.win-body {
+  padding: 14px; font-size: 11px; color: var(--ACCENT);
+  max-height: var(--WINDOW_BODY_MAX_HEIGHT); overflow-y: auto; line-height: 1.85;
+}
+.win-body::-webkit-scrollbar       { width: 5px; }
+.win-body::-webkit-scrollbar-track { background: var(--BG_2); }
+.win-body::-webkit-scrollbar-thumb { background: var(--ACCENT_DIM); }
+
+/*
+┌──────────────────────────────────────────────────────────────┐
+│ RESIZE CORNER                                                │
+└──────────────────────────────────────────────────────────────┘
+*/
+.resize-br {
+  position: absolute; bottom: 0; right: 0; width: 14px; height: 14px;
+  cursor: se-resize; border-right: 2px solid var(--ACCENT_DIM); border-bottom: 2px solid var(--ACCENT_DIM);
+}

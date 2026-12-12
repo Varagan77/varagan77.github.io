@@ -1,0 +1,63 @@
+/*
+┌──────────────────────────────────────────────────────────────┐
+│ FILE:      style-banner-glow.css                             │
+│ PURPOSE:   the glowing, glitching username banner at the top │
+│            of the desktop                                    │
+│ LOADED BY: index.html, after style-donut-main.css            │
+│ USES:      --ACCENT                                          │
+│ PROVIDES:  #username-banner                                  │
+└──────────────────────────────────────────────────────────────┘
+*/
+
+/*
+┌──────────────────────────────────────────────────────────────┐
+│ CONFIG                                                       │
+└──────────────────────────────────────────────────────────────┘
+*/
+:root {
+  --BANNER_SIZE:          22px;
+  --BANNER_SPACING:       8px;
+  --BANNER_HOT:           #ff3300;
+  --BANNER_GLOW:          #ff6a00;
+  --BANNER_GLITCH_COLOUR: #fff;
+  --BANNER_GLOW_TIME:     2.4s;
+  --BANNER_GLITCH_TIME:   6s;
+}
+
+/*
+┌──────────────────────────────────────────────────────────────┐
+│ BANNER                                                       │
+└──────────────────────────────────────────────────────────────┘
+*/
+#username-banner {
+  position: absolute; top: 18px; left: 50%; transform: translateX(-50%);
+  z-index: 10; pointer-events: none; white-space: nowrap;
+  font-size: var(--BANNER_SIZE); letter-spacing: var(--BANNER_SPACING); text-transform: uppercase;
+  color: var(--ACCENT);
+  text-shadow: 0 0 8px var(--ACCENT), 0 0 24px var(--ACCENT), 0 0 48px var(--BANNER_HOT);
+  animation: banner-glow var(--BANNER_GLOW_TIME) ease-in-out infinite alternate, banner-glitch var(--BANNER_GLITCH_TIME) steps(1) infinite;
+}
+
+/*
+┌──────────────────────────────────────────────────────────────┐
+│ GLOW                                                         │
+└──────────────────────────────────────────────────────────────┘
+*/
+@keyframes banner-glow {
+  from { text-shadow: 0 0 6px var(--ACCENT), 0 0 18px var(--ACCENT), 0 0 36px var(--BANNER_HOT); opacity: 0.85; }
+  to   { text-shadow: 0 0 14px var(--ACCENT), 0 0 40px var(--ACCENT), 0 0 80px var(--BANNER_GLOW); opacity: 1; }
+}
+
+/*
+┌──────────────────────────────────────────────────────────────┐
+│ GLITCH                                                       │
+└──────────────────────────────────────────────────────────────┘
+*/
+@keyframes banner-glitch {
+  0%,90% { transform: translateX(-50%) skewX(0deg); clip-path: none; }
+  91%    { transform: translateX(calc(-50% + 3px)) skewX(-2deg); clip-path: inset(10% 0 80% 0); }
+  92%    { transform: translateX(calc(-50% - 3px)) skewX(2deg);  clip-path: inset(60% 0 10% 0); }
+  93%    { transform: translateX(-50%) skewX(0deg); clip-path: none; }
+  96%    { transform: translateX(calc(-50% + 2px)); clip-path: inset(30% 0 50% 0); color: var(--BANNER_GLITCH_COLOUR); }
+  97%    { transform: translateX(-50%); clip-path: none; color: var(--ACCENT); }
+}
