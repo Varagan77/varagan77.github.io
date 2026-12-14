@@ -139,3 +139,48 @@
   }
   .hud-line { visibility: visible; animation: none; }
 }
+
+/*
+┌──────────────────────────────────────────────────────────────┐
+│ PHONES                                                       │
+│ No three.js: each zone is a short band of ASCII shading      │
+│ (░▒▓█▓▒░) with the scene's name. The band takes the current  │
+│ colours, so you watch it turn from one page's colour to the  │
+│ next as it passes (script-colourJourney-scroll.js). Same     │
+│ width as PHONE_QUERY in script-warpZone-three.js.            │
+└──────────────────────────────────────────────────────────────┘
+*/
+@media (max-width: 760px) {
+  :root { --BAND_H: 50svh; }
+
+  .warp-zone,
+  .warp-zone[data-scene="terrain"],
+  .warp-zone[data-scene="uplink"] {
+    height: var(--BAND_H);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+    font-family: var(--ART_FONT);
+    line-height: 1;
+    white-space: pre;
+    color: var(--ACCENT);
+    text-shadow: 0 0 8px var(--GLOW);
+  }
+
+  .warp-zone::before {
+    content: "░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░\A▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒\A▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓\A████████████████████████████████████████████████████████████\A▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓\A▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒\A░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░";
+  }
+
+  .warp-zone::after {
+    content: "// " attr(data-scene);
+    align-self: flex-start;
+    margin: 14px var(--DOC_PAD) 0;
+    padding: 0 6px;
+    background: var(--ACCENT);
+    color: var(--BG);
+    text-shadow: none;
+    font-family: var(--UI_FONT);
+    line-height: 1.6;
+  }
+}

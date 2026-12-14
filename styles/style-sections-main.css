@@ -180,10 +180,13 @@ html.pop-ready .reveal.pop {
 /*
 ┌──────────────────────────────────────────────────────────────┐
 │ PHONES                                                       │
-│ No snapping: a light, plain scroll.                          │
+│ No snapping: a light, plain scroll. The last page still      │
+│ fills the screen, so it can reach the middle and light up in │
+│ the status line.                                             │
 └──────────────────────────────────────────────────────────────┘
 */
 @media (max-width: 760px) {
   html { scroll-snap-type: none; }
   .page { min-height: auto; }
+  .page:last-of-type { min-height: 100svh; }
 }
