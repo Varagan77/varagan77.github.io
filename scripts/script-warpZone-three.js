@@ -35,10 +35,16 @@ import { makeElement } from "./script-makeElement-main.js";
 │ the stage fades in and out. SCENE: the part the scene plays  │
 │ over. COLOUR: where the colours shift to the next page's.    │
 │ ZOOM: how much bigger the stage starts and ends (it settles  │
-│ in and pushes past you).                                     │
+│ in and pushes past you). PHONE_QUERY: screens where the      │
+│ zones are skipped (no WebGL; style-warpZone-main.css turns   │
+│ them into short colour bands at the same width).             │
+│ PHONE_COLOUR: COLOUR for those bands, centred on the band    │
+│ crossing the middle of the screen.                           │
 └──────────────────────────────────────────────────────────────┘
 */
 const ZONE_CONFIG = {
+  PHONE_QUERY:   "(max-width: 760px)",
+  PHONE_COLOUR:  [0.3, 0.7],
   FADE_IN:       [0.05, 0.2],
   FADE_OUT:      [0.82, 0.96],
   SCENE:         [0.05, 0.96],
@@ -105,13 +111,14 @@ function zonePass(ZONE) {
 │ ZONE_COLOUR_MIX                                              │
 │ How far ZONE's colour shift has gone (0 = the page before,   │
 │ 1 = the page after): it happens late in the scene, inside    │
-│ the COLOUR range of the pass.                                │
+│ the COLOUR range of the pass (PHONE_COLOUR on phones).       │
 │ Called by: script-colourJourney-scroll.js.                   │
 │ Calls:     zonePass, within, smooth.                         │
 └──────────────────────────────────────────────────────────────┘
 */
 export function zoneColourMix(ZONE) {
-  return smooth(within(zonePass(ZONE), ZONE_CONFIG.COLOUR));
+  const RANGE = matchMedia(ZONE_CONFIG.PHONE_QUERY).matches ? ZONE_CONFIG.PHONE_COLOUR : ZONE_CONFIG.COLOUR;
+  return smooth(within(zonePass(ZONE), RANGE));
 }
 
 /*
@@ -311,7 +318,8 @@ function drawZone(RENDERER, Z, P, T) {
 │ Builds every zone, fades the stages on scroll, and draws the │
 │ zones being passed every frame (capped at FPS), none when    │
 │ none are. Reduced motion: one still frame each, shown in     │
-│ place (CSS). No WebGL: the zones stay empty.                 │
+│ place (CSS). No WebGL: the zones stay empty. Phones: nothing │
+│ is built at all (the zones are CSS colour bands there).      │
 │ Called by: script-main-run.js.                               │
 │ Calls:     buildZone, sizeZone, drawZone, paintStage,        │
 │            zonePass, within.                                 │
@@ -320,6 +328,7 @@ function drawZone(RENDERER, Z, P, T) {
 export function setupWarpZones() {
   const ZONE_ELEMENTS = Array.from(document.querySelectorAll(ZONE_CONFIG.ZONE_SELECTOR));
   if (!ZONE_ELEMENTS.length) return;
+  if (matchMedia(ZONE_CONFIG.PHONE_QUERY).matches) return;
   let RENDERER;
   try {
     RENDERER = new THREE.WebGLRenderer({ antialias: false });
