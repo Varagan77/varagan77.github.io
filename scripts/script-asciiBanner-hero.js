@@ -29,7 +29,9 @@ import { jumpTo } from "./script-bootSequence-intro.js";
 │ CONFIG                                                       │
 │ BANNER: FONT block | slim | tall | bold | round | wide |     │
 │ mixed | italic. SHADOW double | single | heavy | rounded |   │
-│ ascii | none. EFFECT glint | type | still.                   │
+│ ascii | none. EFFECT glint | type | still. PHONE_LINES: the  │
+│ name split over lines where PHONE_QUERY matches, so it can   │
+│ be drawn bigger on a narrow screen.                          │
 └──────────────────────────────────────────────────────────────┘
 */
 const HERO_CONFIG = {
@@ -37,8 +39,10 @@ const HERO_CONFIG = {
   TAGLINE_ID: "hero-tagline",
   MENU_ID:    "boot-menu",
   MENU_TITLE: "MENU SCREEN:",
+  PHONE_QUERY: "(max-width: 760px)",
   BANNER: {
-    TEXT:   "JOHANNES W. KOTZE",
+    TEXT:        "JOHANNES W. KOTZE",
+    PHONE_LINES: ["JOHANNES", "W. KOTZE"],
     FONT:   "block",
     SHADOW: "double",
     EFFECT: "glint",
@@ -49,8 +53,9 @@ const HERO_CONFIG = {
 /*
 ┌──────────────────────────────────────────────────────────────┐
 │ SETUP_BANNER                                                 │
-│ Builds the name banner piece and draws it into a <pre> in    │
-│ #hero-banner, sized to the column width.                     │
+│ Builds the name banner and draws it into #hero-banner, sized │
+│ to the column width: one line, or PHONE_LINES on phones. All │
+│ lines share the widest line's size, so the letters match.    │
 │ Called by: setupHero.                                        │
 │ Calls:     banner (banner.js), mount (mount.js), fitPre.     │
 └──────────────────────────────────────────────────────────────┘
@@ -58,18 +63,22 @@ const HERO_CONFIG = {
 function setupBanner() {
   const HOST = document.getElementById(HERO_CONFIG.BANNER_ID);
   if (!HOST) return;
-  const PIECE = banner(HERO_CONFIG.BANNER.TEXT, {
-    font:   HERO_CONFIG.BANNER.FONT,
-    shadow: HERO_CONFIG.BANNER.SHADOW,
-    effect: HERO_CONFIG.BANNER.EFFECT,
-    speed:  HERO_CONFIG.BANNER.SPEED,
+  const B = HERO_CONFIG.BANNER;
+  const LINES = matchMedia(HERO_CONFIG.PHONE_QUERY).matches ? B.PHONE_LINES : [B.TEXT];
+  const PIECES = LINES.map(function (TEXT) {
+    return banner(TEXT, { font: B.FONT, shadow: B.SHADOW, effect: B.EFFECT, speed: B.SPEED });
   });
-  const PRE = document.createElement("pre");
-  PRE.setAttribute("role", "img");
-  PRE.setAttribute("aria-label", HERO_CONFIG.BANNER.TEXT);
-  HOST.replaceChildren(PRE);
-  mount(PRE, PIECE);
-  fitPre(HOST, PRE, PIECE.meta.cols || 80, PIECE.meta.rows || 8, false);
+  const WIDEST = Math.max(...PIECES.map(function (PIECE) { return PIECE.meta.cols || 80; }));
+  HOST.setAttribute("role", "img");
+  HOST.setAttribute("aria-label", B.TEXT);
+  HOST.replaceChildren();
+  PIECES.forEach(function (PIECE) {
+    const PRE = document.createElement("pre");
+    PRE.setAttribute("aria-hidden", "true");
+    HOST.append(PRE);
+    mount(PRE, PIECE);
+    fitPre(HOST, PRE, WIDEST, PIECE.meta.rows || 8, false);
+  });
 }
 
 /*

@@ -21,6 +21,7 @@
   --THREE_HEIGHT: min(68vh, 640px);
   --MENU_W:       30em;
   --FLAP_LINE:    1.05;
+  --BANNER_LINE_GAP: 0.8em;
 }
 
 /*
@@ -40,6 +41,8 @@
 .hero-kicker { color: var(--MUTED); margin: 0 0 18px; }
 
 #hero-banner { margin-bottom: 18px; }
+
+#hero-banner pre + pre { margin-top: var(--BANNER_LINE_GAP); }
 
 #hero-tagline { margin-bottom: 36px; }
 
