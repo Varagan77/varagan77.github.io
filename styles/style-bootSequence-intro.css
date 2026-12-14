@@ -1,0 +1,86 @@
+/*
+┌──────────────────────────────────────────────────────────────┐
+│ FILE:      style-bootSequence-intro.css                      │
+│ PURPOSE:   the first-load boot screen (log lines, progress   │
+│            bar) and its old-monitor flicker-off              │
+│ LOADED BY: index.html, after style-sections-main.css         │
+│ USES:      colour variables; .booting on <html>, .leaving /  │
+│            .gone on the screen (set by                       │
+│            script-bootSequence-intro.js)                     │
+│ PROVIDES:  .boot-screen, .boot-log, .boot-line               │
+└──────────────────────────────────────────────────────────────┘
+*/
+
+/*
+┌──────────────────────────────────────────────────────────────┐
+│ CONFIG                                                       │
+│ FAILSAFE: if the script never runs, the boot screen hides    │
+│ itself after this long so the site still shows.              │
+└──────────────────────────────────────────────────────────────┘
+*/
+:root {
+  --BOOT_FAILSAFE: 6s;
+  --BOOT_FADE_MS:  260ms;
+  --BOOT_LINE_MS:  140ms;
+  --BOOT_OFF_MS:   320ms;
+}
+
+/*
+┌──────────────────────────────────────────────────────────────┐
+│ BOOT SCREEN                                                  │
+│ Covers everything until the boot is done. No scrolling       │
+│ underneath while it runs.                                    │
+└──────────────────────────────────────────────────────────────┘
+*/
+html.booting { overflow: hidden; }
+
+.boot-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: var(--BG);
+  color: var(--FG);
+  animation: boot-failsafe 0s var(--BOOT_FAILSAFE) forwards;
+  transition: opacity var(--BOOT_FADE_MS) ease;
+}
+
+.boot-screen.gone { opacity: 0; pointer-events: none; }
+
+@keyframes boot-failsafe { to { opacity: 0; visibility: hidden; } }
+
+.boot-log {
+  width: 100%;
+  max-width: var(--DOC_W);
+  margin: 0 auto;
+  padding: 0 var(--DOC_PAD);
+  min-height: 9em;
+}
+
+.boot-screen.leaving .boot-log {
+  animation: boot-off var(--BOOT_OFF_MS) ease-in forwards;
+}
+
+@keyframes boot-off {
+  0%   { transform: none; opacity: 1; filter: none; }
+  40%  { transform: scale(1, 0.04); opacity: 1; filter: brightness(3); }
+  100% { transform: scale(0, 0.01); opacity: 0; filter: brightness(4); }
+}
+
+.boot-line {
+  white-space: pre;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  animation: boot-pop var(--BOOT_LINE_MS) steps(3) both;
+}
+
+.boot-tag   { color: var(--ACCENT); }
+.boot-value { color: var(--ACCENT_2); }
+.boot-bar   { margin-top: 14px; color: var(--ACCENT); }
+
+@keyframes boot-pop {
+  from { opacity: 0; transform: translateX(-6px); }
+  to   { opacity: 1; transform: none; }
+}

@@ -1,0 +1,141 @@
+/*
+┌──────────────────────────────────────────────────────────────┐
+│ FILE:      style-warpZone-main.css                           │
+│ PURPOSE:   the ASCII transition zones: each is an empty      │
+│            stretch of scroll several screens tall; its stage │
+│            is a full-screen layer over the pages, faded in   │
+│            and out by script-warpZone-three.js as you pass,  │
+│            so the animation takes the screen over; plus the  │
+│            HUD lines that pop in                             │
+│ LOADED BY: index.html, after style-sections-main.css         │
+│ USES:      colour variables, --STATUS_H, --DOC_W, --DOC_PAD, │
+│            the pop-flash keyframes (style-sections-main.css),│
+│            .pop on HUD lines (script-warpZone-three.js)      │
+│ PROVIDES:  .warp-zone, .zone-stage, .zone-pre, .zone-hud     │
+└──────────────────────────────────────────────────────────────┘
+*/
+
+/*
+┌──────────────────────────────────────────────────────────────┐
+│ CONFIG                                                       │
+│ How many screens of scrolling each zone takes.               │
+└──────────────────────────────────────────────────────────────┘
+*/
+:root {
+  --ZONE_HYPERDRIVE: 280vh;
+  --ZONE_TERRAIN:    220vh;
+  --ZONE_UPLINK:     200vh;
+  --HUD_POP_MS:      220ms;
+  --STAGE_Z:         50;
+}
+
+/*
+┌──────────────────────────────────────────────────────────────┐
+│ ZONE AND STAGE                                               │
+└──────────────────────────────────────────────────────────────┘
+*/
+.warp-zone {
+  position: relative;
+  height: var(--ZONE_HYPERDRIVE);
+}
+
+.warp-zone[data-scene="terrain"] { height: var(--ZONE_TERRAIN); }
+.warp-zone[data-scene="uplink"]  { height: var(--ZONE_UPLINK); }
+
+.zone-stage {
+  position: fixed;
+  inset: 0;
+  z-index: var(--STAGE_Z);
+  overflow: hidden;
+  background: var(--BG);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform-origin: 50% 50%;
+  will-change: opacity, transform;
+}
+
+.zone-pre {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  overflow: hidden;
+  font-family: var(--ART_FONT);
+  letter-spacing: 0;
+  white-space: pre;
+  font-variant-ligatures: none;
+  color: var(--ACCENT);
+  text-shadow: 0 0 6px var(--GLOW);
+}
+
+/*
+┌──────────────────────────────────────────────────────────────┐
+│ HUD                                                          │
+│ Bottom-left in the text column, above the status line. Each  │
+│ line pops in (stepped, with a flash) when the scroll passes  │
+│ its point.                                                   │
+└──────────────────────────────────────────────────────────────┘
+*/
+.zone-hud {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--STATUS_H) + 28px);
+  pointer-events: none;
+}
+
+.zone-hud-box {
+  max-width: var(--DOC_W);
+  margin: 0 auto;
+  padding: 0 var(--DOC_PAD);
+}
+
+.hud-title {
+  display: inline-block;
+  margin-bottom: 6px;
+  padding: 0 6px;
+  background: var(--ACCENT);
+  color: var(--BG);
+}
+
+.hud-line {
+  display: table;
+  padding: 1px 6px;
+  background: color-mix(in srgb, var(--BG) 82%, transparent);
+  white-space: pre;
+  visibility: hidden;
+}
+
+.hud-line.pop {
+  visibility: visible;
+  animation: hud-pop var(--HUD_POP_MS) steps(3), pop-flash 600ms ease-out;
+}
+
+.hud-label { color: var(--MUTED); }
+.hud-value { color: var(--ACCENT_2); }
+
+@keyframes hud-pop {
+  from { clip-path: inset(0 100% 0 0); }
+  to   { clip-path: inset(0 0 0 0); }
+}
+
+/*
+┌──────────────────────────────────────────────────────────────┐
+│ REDUCED MOTION                                               │
+│ One screen each, a still frame, every HUD line shown.        │
+└──────────────────────────────────────────────────────────────┘
+*/
+@media (prefers-reduced-motion: reduce) {
+  .warp-zone,
+  .warp-zone[data-scene="terrain"],
+  .warp-zone[data-scene="uplink"] { height: 100svh; }
+  .zone-stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+  }
+  .hud-line { visibility: visible; animation: none; }
+}

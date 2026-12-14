@@ -1,0 +1,170 @@
+/*
+┌──────────────────────────────────────────────────────────────┐
+│ FILE:      style-whoami-main.css                             │
+│ PURPOSE:   the whoami page as one full screen, two sides:    │
+│            the round ASCII / real face slider on the left,   │
+│            the info in smaller text on the right. Ring, line │
+│            and ASCII all wear the current accent colour      │
+│ LOADED BY: index.html, after style-sections-main.css         │
+│ USES:      colour variables, --ART_FONT, --FACE_SPLIT (set   │
+│            by script-faceSlider-whoami.js)                   │
+│ PROVIDES:  .whoami, .face, .face-photo, .face-ascii,         │
+│            .face-line, .face-range, .who-*                   │
+└──────────────────────────────────────────────────────────────┘
+*/
+
+/*
+┌──────────────────────────────────────────────────────────────┐
+│ CONFIG                                                       │
+│ FACE_SIZE: the circle's diameter. RING_W: its border.        │
+└──────────────────────────────────────────────────────────────┘
+*/
+:root {
+  --FACE_SIZE:  min(66vh, 40vw, 620px);
+  --RING_W:     2px;
+  --WHO_GAP:    clamp(28px, 6vw, 110px);
+  --INFO_W:     34em;
+  --LABEL_W:    9ch;
+}
+
+/*
+┌──────────────────────────────────────────────────────────────┐
+│ LAYOUT                                                       │
+└──────────────────────────────────────────────────────────────┘
+*/
+.whoami {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--WHO_GAP);
+  align-items: center;
+}
+
+.whoami-face {
+  --FACE_SPLIT: 100%;
+  position: relative;
+  margin: 0;
+  padding-bottom: 2.4em;
+  justify-self: center;
+  text-align: center;
+}
+
+.whoami-info { max-width: var(--INFO_W); }
+
+/*
+┌──────────────────────────────────────────────────────────────┐
+│ FACE                                                         │
+│ Photo underneath; the ASCII layer covers it from the left up │
+│ to the split; the line marks the split; the range input lies │
+│ invisibly on top and does the dragging.                      │
+└──────────────────────────────────────────────────────────────┘
+*/
+.face {
+  position: relative;
+  width: var(--FACE_SIZE);
+  height: var(--FACE_SIZE);
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--BG);
+  box-shadow: 0 0 0 var(--RING_W) var(--ACCENT), 0 0 38px var(--GLOW);
+}
+
+.face-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.face-ascii {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  overflow: hidden;
+  background: var(--BG);
+  color: var(--ACCENT);
+  font-family: var(--ART_FONT);
+  letter-spacing: 0;
+  white-space: pre;
+  font-variant-ligatures: none;
+  text-shadow: 0 0 5px var(--GLOW);
+  clip-path: inset(0 calc(100% - var(--FACE_SPLIT)) 0 0);
+}
+
+.face-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--FACE_SPLIT);
+  width: 2px;
+  margin-left: -1px;
+  background: var(--ACCENT);
+  box-shadow: 0 0 10px var(--ACCENT);
+  pointer-events: none;
+}
+
+.face-grip {
+  position: absolute;
+  bottom: 0.4em;
+  left: var(--FACE_SPLIT);
+  transform: translateX(-50%);
+  color: var(--ACCENT);
+  font-size: 0.9rem;
+  letter-spacing: 0.15em;
+  white-space: pre;
+  text-shadow: 0 0 5px var(--GLOW);
+  pointer-events: none;
+}
+
+.face-range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+}
+
+.face:has(.face-range:focus-visible) { outline: 1px dashed var(--ACCENT); outline-offset: 6px; }
+
+
+/*
+┌──────────────────────────────────────────────────────────────┐
+│ INFO                                                         │
+└──────────────────────────────────────────────────────────────┘
+*/
+.who-lead {
+  margin: 0 0 26px;
+  color: var(--FG);
+  font-size: 1.45em;
+  line-height: 1.35;
+}
+
+.who-facts { margin: 0 0 22px; }
+
+.who-fact {
+  display: grid;
+  grid-template-columns: var(--LABEL_W) minmax(0, 1fr);
+  gap: 14px;
+  padding: 5px 0;
+  border-top: 1px solid var(--LINE);
+}
+
+.who-fact:last-child { border-bottom: 1px solid var(--LINE); }
+
+.who-label { color: var(--ACCENT); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.85em; }
+.who-value { margin: 0; color: var(--FG); }
+
+.who-bio { margin: 0 0 12px; color: var(--MUTED); }
+
+/*
+┌──────────────────────────────────────────────────────────────┐
+│ PHONES                                                       │
+│ Face on top, info under it.                                  │
+└──────────────────────────────────────────────────────────────┘
+*/
+@media (max-width: 760px) {
+  :root { --FACE_SIZE: min(78vw, 360px); }
+  .whoami { grid-template-columns: minmax(0, 1fr); }
+}

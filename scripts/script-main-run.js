@@ -3,48 +3,51 @@
 │ FILE:      script-main-run.js                                │
 │ PURPOSE:   runs everything, in order; holds no logic of its  │
 │            own                                               │
-│ LOADED BY: index.html, last script                           │
-│ USES:      every function from the other script files        │
-│ PROVIDES:  startAll                                          │
-│ RUN ORDER: applyTheme > fillText > buildAbout > buildSkills  │
-│            > buildResume > buildContact > setupBeforeAfter > │
-│            setupDonut > setupDragWindow > setupResizeWindow  │
-│            > setupDesktopClick > setupWindowEvents >         │
-│            setupWeather > runBoot, then after boot:          │
-│            startMatrix > startClock > startDonut             │
+│ LOADED BY: index.html (type="module")                        │
+│ USES:      every setup and build function below              │
+│ PROVIDES:  nothing                                           │
+│ RUN ORDER: preparePop > setupHero > setupThreeAscii >        │
+│            buildWhoami > setupFaceSlider > buildInfo >       │
+│            buildProjects > loadRepos > setupStatusLine >     │
+│            setupWarpZones > setupColourJourney >             │
+│            runBootSequence (waits) >                         │
+│            setupSectionNav                                   │
 └──────────────────────────────────────────────────────────────┘
 */
 
-/*
-┌──────────────────────────────────────────────────────────────┐
-│ START_ALL                                                    │
-│ Starts the live desktop parts once the boot screen is done.  │
-│ Called by: runBoot (script-bootScreen-run.js).               │
-│ Calls:     startMatrix, startClock, startDonut.              │
-└──────────────────────────────────────────────────────────────┘
-*/
-function startAll() {
-  startMatrix();
-  startClock();
-  startDonut();
-}
+import { setupHero } from "./script-asciiBanner-hero.js";
+import { setupThreeAscii } from "./script-threeAscii-hero.js";
+import { buildWhoami } from "./script-buildWhoami-main.js";
+import { setupFaceSlider } from "./script-faceSlider-whoami.js";
+import { buildInfo } from "./script-buildInfo-main.js";
+import { buildProjects } from "./script-buildProjects-main.js";
+import { loadRepos } from "./script-loadRepos-github.js";
+import { setupStatusLine } from "./script-statusLine-keys.js";
+import { setupColourJourney } from "./script-colourJourney-scroll.js";
+import { runBootSequence } from "./script-bootSequence-intro.js";
+import { setupWarpZones } from "./script-warpZone-three.js";
+import { setupSectionNav } from "./script-sectionNav-scroll.js";
+import { preparePop } from "./script-popReveal-effect.js";
 
 /*
 ┌──────────────────────────────────────────────────────────────┐
 │ RUN                                                          │
+│ Everything is built behind the boot screen. The section      │
+│ watcher starts once the boot is over, so the first page pops │
+│ in as the screen clears, and the status line (already        │
+│ running) hears its first "pagechange".                       │
 └──────────────────────────────────────────────────────────────┘
 */
-applyTheme();
-fillText();
-buildAbout();
-buildSkills();
-buildResume();
-buildContact();
-setupBeforeAfter();
-setupDonut();
-setupDragWindow();
-setupResizeWindow();
-setupDesktopClick();
-setupWindowEvents();
-setupWeather();
-runBoot();
+preparePop();
+setupHero();
+setupThreeAscii();
+buildWhoami();
+setupFaceSlider();
+buildInfo();
+buildProjects();
+loadRepos();
+setupStatusLine();
+setupWarpZones();
+setupColourJourney();
+await runBootSequence();
+setupSectionNav();

@@ -1,299 +1,175 @@
 <!DOCTYPE html>
 <!--
 ┌──────────────────────────────────────────────────────────────┐
-│ FILE:      index.html (name kept: GitHub Pages needs it)     │
-│ PURPOSE:   hosts the Varagan77OS portfolio: loads the        │
-│            styles, holds the markup and runs the scripts in  │
-│            order. No logic lives here.                       │
-│ USES:      styles/*.css, scripts/*.js,                       │
-│            assets/asset-favicon-main.png                     │
-│ STYLES:    base > boot > taskbar > donut > banner > icons >  │
-│            widgets > window > content > beforeAfter          │
-│ SCRIPTS:   config > data (bootLines, cosmicPlanets,          │
-│            weatherIcons) > applyTheme > fillText >           │
-│            buildAbout > beforeAfter > buildSkills >          │
-│            buildResume > buildContact > bootScreen >         │
-│            matrixRain > drawClock > showClock > findLocation │
-│            > cosmicWeather > loadWeather > donutSpin >       │
-│            loadProjects > windowManager > dragWindow >       │
-│            resizeWindow > main-run (runs it all)             │
+│ FILE:      index.html                                        │
+│ PURPOSE:   thin host for the portfolio test page: one        │
+│            machine, full-screen pages (boot, whoami, man     │
+│            page, ls listing) joined by full-screen ASCII     │
+│            zones (hyperdrive, terrain, tunnel, uplink),      │
+│            colours blending                                  │
+│            as you go, and a vim-style status line            │
+│ LOADED BY: the browser (serve over http, ES modules)         │
+│ USES:      styles/*.css, scripts/script-main-run.js          │
+│ PROVIDES:  the page skeleton each build script fills         │
+│ RUN ORDER: see script-main-run.js                            │
 └──────────────────────────────────────────────────────────────┘
 -->
-<html lang="en">
+<html lang="en" data-theme="journey" data-mode="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src https://api.github.com https://nominatim.openstreetmap.org https://api.open-meteo.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>Varagan77-Portfolio</title>
+  <title>Johannes W. Kotze</title>
   <link rel="icon" type="image/png" href="assets/asset-favicon-main.png">
-
+  <link rel="stylesheet" href="styles/style-themes-main.css">
   <link rel="stylesheet" href="styles/style-base-main.css">
-  <link rel="stylesheet" href="styles/style-boot-main.css">
-  <link rel="stylesheet" href="styles/style-taskbar-main.css">
-  <link rel="stylesheet" href="styles/style-donut-main.css">
-  <link rel="stylesheet" href="styles/style-banner-glow.css">
-  <link rel="stylesheet" href="styles/style-icons-main.css">
-  <link rel="stylesheet" href="styles/style-widgets-main.css">
-  <link rel="stylesheet" href="styles/style-window-main.css">
-  <link rel="stylesheet" href="styles/style-content-main.css">
-  <link rel="stylesheet" href="styles/style-beforeAfter-slider.css">
-  <style id="theme-vars"></style>
+  <link rel="stylesheet" href="styles/style-sections-main.css">
+  <link rel="stylesheet" href="styles/style-statusLine-main.css">
+  <link rel="stylesheet" href="styles/style-hero-main.css">
+  <link rel="stylesheet" href="styles/style-info-main.css">
+  <link rel="stylesheet" href="styles/style-projects-main.css">
+  <link rel="stylesheet" href="styles/style-bootSequence-intro.css">
+  <link rel="stylesheet" href="styles/style-warpZone-main.css">
+  <link rel="stylesheet" href="styles/style-whoami-main.css">
 </head>
 <body>
 
-<!--
-┌──────────────────────────────────────────────────────────────┐
-│ MATRIX CANVAS                                                │
-│ Drawn by script-matrixRain-loop.js.                          │
-└──────────────────────────────────────────────────────────────┘
--->
-<canvas id="matrix"></canvas>
-
-<!--
-┌──────────────────────────────────────────────────────────────┐
-│ BOOT SCREEN                                                  │
-│ Filled by script-bootScreen-run.js, hidden when boot ends.   │
-└──────────────────────────────────────────────────────────────┘
--->
-<div id="boot">
-  <div id="boot-title">VARAGAN77OS &nbsp;<span id="boot-ver"></span></div>
-  <div id="boot-log"></div>
-  <div id="boot-bar"><div id="boot-fill"></div></div>
-  <div id="boot-sub">Initialising...</div>
-</div>
-
-<!--
-┌──────────────────────────────────────────────────────────────┐
-│ DESKTOP                                                      │
-│ Shown after boot. Holds the banner, donut, icons, widgets    │
-│ and windows.                                                 │
-└──────────────────────────────────────────────────────────────┘
--->
-<div id="desktop" style="display:none;">
-
   <!--
   ┌──────────────────────────────────────────────────────────────┐
-  │ USERNAME BANNER                                              │
+  │ BOOT SCREEN                                                  │
+  │ First-load boot log, filled and removed by                   │
+  │ script-bootSequence-intro.js; hides itself if the script     │
+  │ never runs.                                                  │
   └──────────────────────────────────────────────────────────────┘
   -->
-  <div id="username-banner"><span id="username-text"></span></div>
-
-  <!--
-  ┌──────────────────────────────────────────────────────────────┐
-  │ DONUT                                                        │
-  │ Spun by script-donutSpin-loop.js.                            │
-  └──────────────────────────────────────────────────────────────┘
-  -->
-  <div id="donut-center">
-    <pre id="donut-pre"></pre>
-  </div>
-  <div id="donut-ctrl">
-    <button id="donut-btn"></button>
+  <div id="boot-screen" class="boot-screen" aria-hidden="true">
+    <div id="boot-log" class="boot-log"></div>
   </div>
 
-  <!--
-  ┌──────────────────────────────────────────────────────────────┐
-  │ DESKTOP ICONS                                                │
-  │ Each opens its window through script-windowManager-main.js.  │
-  │ Icon paths start with ../ because CSS works out a url()      │
-  │ inside a variable from the style file in styles/.            │
-  └──────────────────────────────────────────────────────────────┘
-  -->
-  <div id="icons">
-    <div class="icon" data-open="w-about">
-      <div class="ico" style="--ICON_URL: url('../assets/asset-iconUser-main.svg')"></div>
-      <div class="lbl">about.exe</div>
-    </div>
-    <div class="icon" data-open="w-projects">
-      <div class="ico" style="--ICON_URL: url('../assets/asset-iconFolder-main.svg')"></div>
-      <div class="lbl">projects.exe</div>
-    </div>
-    <div class="icon" data-open="w-skills">
-      <div class="ico" style="--ICON_URL: url('../assets/asset-iconSword-main.svg')"></div>
-      <div class="lbl">skills.exe</div>
-    </div>
-    <div class="icon" data-open="w-resume">
-      <div class="ico" style="--ICON_URL: url('../assets/asset-iconFile-main.svg')"></div>
-      <div class="lbl">resume.exe</div>
-    </div>
-    <div class="icon" data-open="w-contact">
-      <div class="ico" style="--ICON_URL: url('../assets/asset-iconRss-main.svg')"></div>
-      <div class="lbl">contact.exe</div>
-    </div>
-  </div>
+  <main>
 
-  <!--
-  ┌──────────────────────────────────────────────────────────────┐
-  │ WIDGETS                                                      │
-  │ Clock and uptime: script-showClock-loop.js. Weather:         │
-  │                   script-loadWeather-main.js.                │
-  └──────────────────────────────────────────────────────────────┘
-  -->
-  <div id="widgets">
-    <div class="widget">
-      <div class="widget-title">SYS_CLOCK</div>
-      <canvas id="clock-canvas" width="138" height="138"></canvas>
-    </div>
-    <div class="widget" id="weather-widget">
-      <div class="widget-title">WEATHER</div>
-      <div id="weather-main"></div>
-    </div>
-    <div class="widget">
-      <div class="widget-title">SYS_INFO</div>
-      <div id="sysinfo">
-        THEME:&nbsp;&nbsp;ORANGE_WM 2.1<br>
-        UP:&nbsp;&nbsp;<span id="si-up">00:00:00</span>
+    <!--
+    ┌──────────────────────────────────────────────────────────────┐
+    │ 00 BOOT                                                      │
+    │ Banner, typewriter and the page menu on the left, the        │
+    │ three.js ASCII knot on the right.                            │
+    └──────────────────────────────────────────────────────────────┘
+    -->
+    <section id="s-boot" class="page" data-label="boot">
+      <div class="doc hero">
+        <div class="hero-text">
+          <p class="hero-kicker reveal">visitor@varagan77:~$ whoami</p>
+          <div id="hero-banner" class="art-fit reveal"></div>
+          <div id="hero-tagline" class="art-fit reveal"></div>
+          <nav id="boot-menu" class="boot-menu" aria-label="pages"></nav>
+        </div>
+        <figure class="hero-three art-fit reveal">
+          <pre id="hero-three" aria-label="rotating 3D knot drawn in ASCII"></pre>
+        </figure>
       </div>
-    </div>
-  </div>
+    </section>
+
+    <!--
+    ┌──────────────────────────────────────────────────────────────┐
+    │ ZONE: HYPERDRIVE (boot > whoami)                             │
+    │ Scrolled through; filled by script-warpZone-three.js.        │
+    └──────────────────────────────────────────────────────────────┘
+    -->
+    <div class="warp-zone" data-scene="hyperdrive" aria-hidden="true"></div>
+
+    <!--
+    ┌──────────────────────────────────────────────────────────────┐
+    │ 01 WHOAMI: face slider left, info right                      │
+    └──────────────────────────────────────────────────────────────┘
+    -->
+    <section id="s-whoami" class="page" data-label="whoami" data-load="~/whoami.txt">
+      <div class="doc whoami">
+        <figure class="whoami-face reveal">
+          <div id="face-slider" class="face"></div>
+        </figure>
+        <div class="whoami-info">
+          <p class="cmd" data-cmd="cat ~/whoami.txt"></p>
+          <div id="whoami-info"></div>
+        </div>
+      </div>
+    </section>
+
+    <!--
+    ┌──────────────────────────────────────────────────────────────┐
+    │ ZONE: TERRAIN (whoami > info)                                │
+    └──────────────────────────────────────────────────────────────┘
+    -->
+    <div class="warp-zone" data-scene="terrain" aria-hidden="true"></div>
+
+    <!--
+    ┌──────────────────────────────────────────────────────────────┐
+    │ 02 INFO: man page                                            │
+    └──────────────────────────────────────────────────────────────┘
+    -->
+    <section id="s-info" class="page" data-label="info" data-load="varagan77(1)">
+      <div class="doc">
+        <p class="cmd" data-cmd="man varagan77"></p>
+        <article id="man-page" class="man-page"></article>
+      </div>
+    </section>
+
+    <!--
+    ┌──────────────────────────────────────────────────────────────┐
+    │ ZONE: DATA TUNNEL (info > projects)                          │
+    └──────────────────────────────────────────────────────────────┘
+    -->
+    <div class="warp-zone" data-scene="tunnel" aria-hidden="true"></div>
+
+    <!--
+    ┌──────────────────────────────────────────────────────────────┐
+    │ 03 PROJECTS: ls listing with READMEs                         │
+    └──────────────────────────────────────────────────────────────┘
+    -->
+    <section id="s-projects" class="page" data-label="projects" data-load="~/projects">
+      <div class="doc">
+        <p class="cmd" data-cmd="ls -la ~/projects"></p>
+        <div id="project-list" class="ls-list" role="list"></div>
+        <p class="cmd sub" data-cmd="ls -lt ~/github | head"></p>
+        <div id="repo-list" class="ls-list reveal" role="list"></div>
+      </div>
+    </section>
+
+    <!--
+    ┌──────────────────────────────────────────────────────────────┐
+    │ ZONE: UPLINK (projects > contact)                            │
+    └──────────────────────────────────────────────────────────────┘
+    -->
+    <div class="warp-zone" data-scene="uplink" aria-hidden="true"></div>
+
+    <!--
+    ┌──────────────────────────────────────────────────────────────┐
+    │ 04 CONTACT: under construction for now                       │
+    └──────────────────────────────────────────────────────────────┘
+    -->
+    <section id="s-contact" class="page" data-label="contact" data-load="~/contact">
+      <div class="doc">
+        <p class="cmd" data-cmd="contact"></p>
+        <div class="construction reveal">
+          <div class="construction-tape"> /// UNDER CONSTRUCTION  /// UNDER CONSTRUCTION  /// UNDER CONSTRUCTION  /// UNDER CONSTRUCTION  /// UNDER CONSTRUCTION  /// UNDER CONSTRUCTION  /// UNDER CONSTRUCTION  /// UNDER CONSTRUCTION </div>
+          <p class="construction-line">contact: this page is being built</p>
+          <p class="construction-line">check back soon</p>
+        </div>
+        <p class="copyright dim">&copy; 2026 Johannes W. Kotze. All rights reserved.</p>
+      </div>
+    </section>
+
+  </main>
 
   <!--
   ┌──────────────────────────────────────────────────────────────┐
-  │ WINDOW: ABOUT                                                │
-  │ Body filled by script-buildAbout-main.js.                    │
+  │ STATUS LINE                                                  │
+  │ The only controls on the site; filled by                     │
+  │ script-statusLine-keys.js.                                   │
   └──────────────────────────────────────────────────────────────┘
   -->
-  <div class="win" id="w-about" style="top:60px;left:110px;width:380px;">
-    <div class="win-bar">
-      <span>about.exe</span>
-      <div class="win-bar-btns">
-        <button class="wbtn min">─</button>
-        <button class="wbtn close">✕</button>
-      </div>
-    </div>
-    <div class="win-body" id="wb-about"></div>
-    <div class="resize-br"></div>
-  </div>
+  <footer id="status-line" class="status-line" aria-label="status line and controls"></footer>
 
-  <!--
-  ┌──────────────────────────────────────────────────────────────┐
-  │ WINDOW: PROJECTS                                             │
-  │ Body filled by script-loadProjects-github.js.                │
-  └──────────────────────────────────────────────────────────────┘
-  -->
-  <div class="win" id="w-projects" style="top:50px;left:200px;width:440px;">
-    <div class="win-bar">
-      <span>live_projects.exe</span>
-      <div class="win-bar-btns">
-        <button class="wbtn min">─</button>
-        <button class="wbtn close">✕</button>
-      </div>
-    </div>
-    <div class="win-body">
-      <div><span class="prompt">C:\<span class="j-alias"></span>&gt;</span> projects.exe --fetch-github</div><br>
-      <div id="projects-content"><span class="ldot">Connecting to GitHub</span></div>
-    </div>
-    <div class="resize-br"></div>
-  </div>
-
-  <!--
-  ┌──────────────────────────────────────────────────────────────┐
-  │ WINDOW: SKILLS                                               │
-  │ Body filled by script-buildSkills-main.js.                   │
-  └──────────────────────────────────────────────────────────────┘
-  -->
-  <div class="win" id="w-skills" style="top:80px;left:160px;width:360px;">
-    <div class="win-bar">
-      <span>skills.exe</span>
-      <div class="win-bar-btns">
-        <button class="wbtn min">─</button>
-        <button class="wbtn close">✕</button>
-      </div>
-    </div>
-    <div class="win-body" id="wb-skills"></div>
-    <div class="resize-br"></div>
-  </div>
-
-  <!--
-  ┌──────────────────────────────────────────────────────────────┐
-  │ WINDOW: RESUME                                               │
-  │ Body filled by script-buildResume-main.js.                   │
-  └──────────────────────────────────────────────────────────────┘
-  -->
-  <div class="win" id="w-resume" style="top:70px;left:180px;width:400px;">
-    <div class="win-bar">
-      <span>resume.exe</span>
-      <div class="win-bar-btns">
-        <button class="wbtn min">─</button>
-        <button class="wbtn close">✕</button>
-      </div>
-    </div>
-    <div class="win-body" id="wb-resume"></div>
-    <div class="resize-br"></div>
-  </div>
-
-  <!--
-  ┌──────────────────────────────────────────────────────────────┐
-  │ WINDOW: CONTACT                                              │
-  │ Body filled by script-buildContact-main.js.                  │
-  └──────────────────────────────────────────────────────────────┘
-  -->
-  <div class="win" id="w-contact" style="top:90px;left:170px;width:360px;">
-    <div class="win-bar">
-      <span>contact.exe</span>
-      <div class="win-bar-btns">
-        <button class="wbtn min">─</button>
-        <button class="wbtn close">✕</button>
-      </div>
-    </div>
-    <div class="win-body" id="wb-contact"></div>
-    <div class="resize-br"></div>
-  </div>
-
-</div>
-
-<!--
-┌──────────────────────────────────────────────────────────────┐
-│ TASKBAR                                                      │
-│ Brand link filled by script-fillText-main.js, buttons by     │
-│ script-windowManager-main.js, time by                        │
-│ script-showClock-loop.js.                                    │
-└──────────────────────────────────────────────────────────────┘
--->
-<div id="taskbar">
-  <div id="tb-brand">
-    created by <a id="tb-ghlink" href="" target="_blank"></a>All Rights Reserved.
-  </div>
-  <div id="tb-open"></div>
-  <div id="tb-right">
-    <div>
-      <div id="tb-time">--:--:--</div>
-      <div id="tb-date"></div>
-    </div>
-  </div>
-</div>
-
-<!--
-┌──────────────────────────────────────────────────────────────┐
-│ SCRIPTS                                                      │
-│ Loaded in order. script-main-run.js runs everything, so it   │
-│ is last.                                                     │
-└──────────────────────────────────────────────────────────────┘
--->
-<script src="scripts/config-site-main.js"></script>
-<script src="scripts/data-bootLines-list.js"></script>
-<script src="scripts/data-cosmicPlanets-list.js"></script>
-<script src="scripts/data-weatherIcons-map.js"></script>
-<script src="scripts/script-applyTheme-main.js"></script>
-<script src="scripts/script-fillText-main.js"></script>
-<script src="scripts/script-buildAbout-main.js"></script>
-<script src="scripts/script-beforeAfter-slider.js"></script>
-<script src="scripts/script-buildSkills-main.js"></script>
-<script src="scripts/script-buildResume-main.js"></script>
-<script src="scripts/script-buildContact-main.js"></script>
-<script src="scripts/script-bootScreen-run.js"></script>
-<script src="scripts/script-matrixRain-loop.js"></script>
-<script src="scripts/script-drawClock-main.js"></script>
-<script src="scripts/script-showClock-loop.js"></script>
-<script src="scripts/script-findLocation-geo.js"></script>
-<script src="scripts/script-cosmicWeather-fallback.js"></script>
-<script src="scripts/script-loadWeather-main.js"></script>
-<script src="scripts/script-donutSpin-loop.js"></script>
-<script src="scripts/script-loadProjects-github.js"></script>
-<script src="scripts/script-windowManager-main.js"></script>
-<script src="scripts/script-dragWindow-main.js"></script>
-<script src="scripts/script-resizeWindow-main.js"></script>
-<script src="scripts/script-main-run.js"></script>
+  <script type="module" src="scripts/script-main-run.js"></script>
 </body>
 </html>

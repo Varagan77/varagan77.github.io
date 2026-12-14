@@ -1,0 +1,157 @@
+/*
+┌──────────────────────────────────────────────────────────────┐
+│ FILE:      style-info-main.css                               │
+│ PURPOSE:   the info page as a short man page of highlights:  │
+│            header and footer bars, bold headings, two        │
+│            columns, skill flags with small tags, status and  │
+│            contact links                                     │
+│ LOADED BY: index.html, after style-hero-main.css             │
+│ USES:      colour variables, .reveal                         │
+│ PROVIDES:  .man-page, .man-bar, .man-section, .man-h,        │
+│            .man-columns, .man-options, .man-tag, .man-pairs, │
+│            .man-link                                         │
+└──────────────────────────────────────────────────────────────┘
+*/
+
+/*
+┌──────────────────────────────────────────────────────────────┐
+│ CONFIG                                                       │
+│ INDENT: how far bodies sit in from the headings. COLUMNS:    │
+│ main (skills) and side (status, contact).                    │
+└──────────────────────────────────────────────────────────────┘
+*/
+:root {
+  --MAN_INDENT:   3ch;
+  --MAN_GAP:      1.1em;
+  --MAN_W:        1180px;
+  --MAN_COLUMNS:  minmax(0, 1.5fr) minmax(0, 1fr);
+  --MAN_COL_GAP:  clamp(24px, 5vw, 80px);
+  --MAN_FLAG_W:   8ch;
+  --MAN_PAIR_W:   11ch;
+}
+
+/*
+┌──────────────────────────────────────────────────────────────┐
+│ PAGE                                                         │
+└──────────────────────────────────────────────────────────────┘
+*/
+.man-page { width: 100%; max-width: var(--MAN_W); }
+
+.man-columns {
+  display: grid;
+  grid-template-columns: var(--MAN_COLUMNS);
+  gap: var(--MAN_COL_GAP);
+  margin: 6px 0 4px;
+  padding: 14px 0 2px;
+  border-top: 1px solid var(--LINE);
+  border-bottom: 1px solid var(--LINE);
+}
+
+.man-col { min-width: 0; }
+
+.man-name { color: var(--FG); }
+
+.man-bar {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--FG);
+}
+
+.man-head { margin-bottom: 12px; }
+.man-foot { margin-top: 10px; color: var(--MUTED); }
+
+.man-page .man-section:has(.man-name),
+.man-page .man-section:has(.man-synopsis) { display: grid; grid-template-columns: 11ch 1fr; align-items: baseline; }
+
+.man-page .man-section:has(.man-name) .man-body,
+.man-page .man-section:has(.man-synopsis) .man-body { padding-left: 0; }
+
+/*
+┌──────────────────────────────────────────────────────────────┐
+│ SECTIONS                                                     │
+└──────────────────────────────────────────────────────────────┘
+*/
+.man-section { margin-bottom: var(--MAN_GAP); }
+
+.man-h {
+  margin: 0 0 4px;
+  font-family: inherit;
+  font-size: 1em;
+  font-weight: bold;
+  letter-spacing: 0.06em;
+  color: var(--ACCENT);
+}
+
+.man-body { padding-left: var(--MAN_INDENT); }
+
+.man-body p { margin: 0 0 6px; }
+
+.man-synopsis { color: var(--FG); font-weight: bold; }
+
+/*
+┌──────────────────────────────────────────────────────────────┐
+│ PAIRS (status)                                               │
+└──────────────────────────────────────────────────────────────┘
+*/
+.man-pairs {
+  display: grid;
+  grid-template-columns: var(--MAN_PAIR_W) 1fr;
+  gap: 3px 12px;
+  margin: 0;
+}
+
+.man-pairs dt { color: var(--MUTED); font-weight: normal; font-size: 0.85em; letter-spacing: 0.06em; }
+.man-pairs dd { margin: 0; }
+
+/*
+┌──────────────────────────────────────────────────────────────┐
+│ OPTIONS (skills)                                             │
+│ --code   [C#] [C++] [Python] ...                             │
+└──────────────────────────────────────────────────────────────┘
+*/
+.man-options { margin: 0; }
+
+.man-option {
+  display: grid;
+  grid-template-columns: var(--MAN_FLAG_W) 1fr;
+  gap: 0 10px;
+  padding: 3px 0;
+}
+
+.man-flag { color: var(--FG); font-weight: bold; }
+
+.man-tags { display: flex; flex-wrap: wrap; gap: 5px; margin: 0; }
+
+.man-tag {
+  padding: 0 6px;
+  border: 1px solid var(--ACCENT_DIM);
+  color: var(--ACCENT_2);
+  font-size: 0.85em;
+  line-height: 1.6;
+}
+
+.man-contact dd { overflow-wrap: anywhere; }
+
+/*
+┌──────────────────────────────────────────────────────────────┐
+│ CONTACT LINKS                                                │
+└──────────────────────────────────────────────────────────────┘
+*/
+.man-link { color: var(--ACCENT_2); text-decoration: underline; text-underline-offset: 3px; }
+.man-link:hover { color: var(--ACCENT); }
+
+/*
+┌──────────────────────────────────────────────────────────────┐
+│ PHONES                                                       │
+└──────────────────────────────────────────────────────────────┘
+*/
+@media (max-width: 1100px) {
+  :root { --MAN_COLUMNS: minmax(0, 1fr); }
+}
+
+@media (max-width: 760px) {
+  :root { --MAN_INDENT: 1ch; }
+  .man-option { grid-template-columns: 1fr; }
+  .man-bar span:nth-child(2) { display: none; }
+}

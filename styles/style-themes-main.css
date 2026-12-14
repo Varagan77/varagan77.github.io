@@ -1,0 +1,162 @@
+/*
+┌──────────────────────────────────────────────────────────────┐
+│ FILE:      style-themes-main.css                             │
+│ PURPOSE:   colour palettes, each with a dark and a light     │
+│            mode: the stops of the colour journey. Selectors  │
+│            work on any element, so                           │
+│            script-colourJourney-scroll.js can read each      │
+│            palette from a hidden probe and blend them        │
+│ LOADED BY: index.html, first stylesheet                      │
+│ USES:      [data-theme], [data-mode] (the page itself is     │
+│            data-theme="journey", data-mode="dark": its       │
+│            colours are written by the journey script)        │
+│ PROVIDES:  --BG, --BG_2, --FG, --ACCENT, --ACCENT_2,         │
+│            --ACCENT_DIM, --MUTED, --LINE, --GLOW             │
+└──────────────────────────────────────────────────────────────┘
+*/
+
+/*
+┌──────────────────────────────────────────────────────────────┐
+│ CONFIG: TERMINAL (orange, the default)                       │
+└──────────────────────────────────────────────────────────────┘
+*/
+:root,
+[data-theme="terminal"] {
+  --BG:         #080600;
+  --BG_2:       #100c00;
+  --FG:         #f2e6d8;
+  --ACCENT:     #ff6a00;
+  --ACCENT_2:   #ffb066;
+  --ACCENT_DIM: #8a3800;
+  --MUTED:      #9a6a38;
+  --LINE:       #3a2200;
+  --GLOW:       rgba(255, 106, 0, 0.35);
+}
+
+[data-theme="terminal"][data-mode="light"] {
+  --BG:         #f6efe4;
+  --BG_2:       #ece1cf;
+  --FG:         #1d1409;
+  --ACCENT:     #c24e00;
+  --ACCENT_2:   #7a3000;
+  --ACCENT_DIM: #d9b48f;
+  --MUTED:      #7a5a3a;
+  --LINE:       #d8c6ae;
+  --GLOW:       rgba(194, 78, 0, 0.18);
+}
+
+/*
+┌──────────────────────────────────────────────────────────────┐
+│ CONFIG: COSMIC (purple with blue and white)                  │
+└──────────────────────────────────────────────────────────────┘
+*/
+[data-theme="cosmic"] {
+  --BG:         #07041a;
+  --BG_2:       #0e0a28;
+  --FG:         #f4f2ff;
+  --ACCENT:     #a78bfa;
+  --ACCENT_2:   #60a5fa;
+  --ACCENT_DIM: #4c3a8f;
+  --MUTED:      #8a87b8;
+  --LINE:       #231a4d;
+  --GLOW:       rgba(167, 139, 250, 0.35);
+}
+
+[data-theme="cosmic"][data-mode="light"] {
+  --BG:         #f3f1ff;
+  --BG_2:       #e5e0ff;
+  --FG:         #17123a;
+  --ACCENT:     #6d4ee0;
+  --ACCENT_2:   #2563eb;
+  --ACCENT_DIM: #c3b8f5;
+  --MUTED:      #6a6690;
+  --LINE:       #d6d0f5;
+  --GLOW:       rgba(109, 78, 224, 0.18);
+}
+
+/*
+┌──────────────────────────────────────────────────────────────┐
+│ CONFIG: NEO (green)                                          │
+└──────────────────────────────────────────────────────────────┘
+*/
+[data-theme="neo"] {
+  --BG:         #020804;
+  --BG_2:       #06120a;
+  --FG:         #d8ffe6;
+  --ACCENT:     #39ff88;
+  --ACCENT_2:   #b6ffd2;
+  --ACCENT_DIM: #12703a;
+  --MUTED:      #4f9a6c;
+  --LINE:       #0d3a20;
+  --GLOW:       rgba(57, 255, 136, 0.3);
+}
+
+[data-theme="neo"][data-mode="light"] {
+  --BG:         #eefaf2;
+  --BG_2:       #dbf2e3;
+  --FG:         #062012;
+  --ACCENT:     #0f8a45;
+  --ACCENT_2:   #0b5e30;
+  --ACCENT_DIM: #a6dcbc;
+  --MUTED:      #4d7a60;
+  --LINE:       #c4e6d1;
+  --GLOW:       rgba(15, 138, 69, 0.18);
+}
+
+/*
+┌──────────────────────────────────────────────────────────────┐
+│ CONFIG: EMBER (red)                                          │
+└──────────────────────────────────────────────────────────────┘
+*/
+[data-theme="ember"] {
+  --BG:         #0a0303;
+  --BG_2:       #160606;
+  --FG:         #ffe6e1;
+  --ACCENT:     #ff3b3b;
+  --ACCENT_2:   #ff9b7a;
+  --ACCENT_DIM: #7a1414;
+  --MUTED:      #a8584f;
+  --LINE:       #3a0c0c;
+  --GLOW:       rgba(255, 59, 59, 0.35);
+}
+
+[data-theme="ember"][data-mode="light"] {
+  --BG:         #fbf0ee;
+  --BG_2:       #f3dcd7;
+  --FG:         #2a0808;
+  --ACCENT:     #c21f1f;
+  --ACCENT_2:   #8a1010;
+  --ACCENT_DIM: #e8b3ab;
+  --MUTED:      #8a5049;
+  --LINE:       #e6c9c4;
+  --GLOW:       rgba(194, 31, 31, 0.18);
+}
+
+/*
+┌──────────────────────────────────────────────────────────────┐
+│ CONFIG: ICE (cyan and white)                                 │
+└──────────────────────────────────────────────────────────────┘
+*/
+[data-theme="ice"] {
+  --BG:         #03080c;
+  --BG_2:       #07121a;
+  --FG:         #eefaff;
+  --ACCENT:     #5ee7ff;
+  --ACCENT_2:   #ffffff;
+  --ACCENT_DIM: #1d5c6e;
+  --MUTED:      #6f9aa9;
+  --LINE:       #0f2d38;
+  --GLOW:       rgba(94, 231, 255, 0.3);
+}
+
+[data-theme="ice"][data-mode="light"] {
+  --BG:         #f2fbfe;
+  --BG_2:       #def2f8;
+  --FG:         #061a22;
+  --ACCENT:     #0a8fb0;
+  --ACCENT_2:   #065a70;
+  --ACCENT_DIM: #a9dbe8;
+  --MUTED:      #4f7480;
+  --LINE:       #cbe7ef;
+  --GLOW:       rgba(10, 143, 176, 0.18);
+}

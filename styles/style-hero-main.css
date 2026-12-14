@@ -1,0 +1,114 @@
+/*
+┌──────────────────────────────────────────────────────────────┐
+│ FILE:      style-hero-main.css                               │
+│ PURPOSE:   the boot page: banner, split-flap and the dotted  │
+│            page menu on the left, the three.js ASCII knot    │
+│            on the right; stacks on phones                    │
+│ LOADED BY: index.html, after style-statusLine-main.css       │
+│ USES:      colour variables, .art-fit, .leader               │
+│ PROVIDES:  .hero, .hero-text, .boot-menu, .menu-row,         │
+│            .hero-three                                       │
+└──────────────────────────────────────────────────────────────┘
+*/
+
+/*
+┌──────────────────────────────────────────────────────────────┐
+│ CONFIG                                                       │
+└──────────────────────────────────────────────────────────────┘
+*/
+:root {
+  --HERO_GAP:     clamp(20px, 4vw, 56px);
+  --THREE_HEIGHT: min(68vh, 640px);
+  --MENU_W:       30em;
+  --FLAP_LINE:    1.05;
+}
+
+/*
+┌──────────────────────────────────────────────────────────────┐
+│ LAYOUT                                                       │
+└──────────────────────────────────────────────────────────────┘
+*/
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: var(--HERO_GAP);
+  align-items: center;
+}
+
+.hero-text { min-width: 0; }
+
+.hero-kicker { color: var(--MUTED); margin: 0 0 18px; }
+
+#hero-banner { margin-bottom: 18px; }
+
+#hero-tagline { margin-bottom: 36px; }
+
+#hero-tagline pre { color: var(--FG); line-height: var(--FLAP_LINE); }
+
+/*
+┌──────────────────────────────────────────────────────────────┐
+│ BOOT MENU                                                    │
+│ [2] info .................. man varagan77                    │
+└──────────────────────────────────────────────────────────────┘
+*/
+.boot-menu { max-width: var(--MENU_W); }
+
+.menu-title { color: var(--MUTED); margin-bottom: 6px; }
+
+.menu-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 4px 6px;
+  margin: 0 -6px;
+  color: var(--FG);
+  text-decoration: none;
+}
+
+.menu-key { color: var(--ACCENT); }
+.menu-cmd { color: var(--MUTED); }
+
+.menu-row:hover,
+.menu-row:focus-visible {
+  background: var(--ACCENT);
+  color: var(--BG);
+  outline: none;
+}
+
+.menu-row:hover .menu-key,
+.menu-row:hover .menu-cmd,
+.menu-row:focus-visible .menu-key,
+.menu-row:focus-visible .menu-cmd { color: var(--BG); }
+
+.menu-row:hover .leader,
+.menu-row:focus-visible .leader { border-color: var(--BG); }
+
+/*
+┌──────────────────────────────────────────────────────────────┐
+│ THREE.JS ASCII KNOT                                          │
+└──────────────────────────────────────────────────────────────┘
+*/
+.hero-three { margin: 0; min-width: 0; text-align: center; }
+
+#hero-three {
+  height: var(--THREE_HEIGHT);
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  text-shadow: 0 0 8px var(--GLOW);
+}
+
+#hero-three.dragging { cursor: grabbing; }
+
+.hero-three figcaption { margin-top: 8px; font-size: 0.8rem; color: var(--MUTED); }
+
+/*
+┌──────────────────────────────────────────────────────────────┐
+│ PHONES                                                       │
+│ Stacks; the 3D knot is hidden (kept light).                  │
+└──────────────────────────────────────────────────────────────┘
+*/
+@media (max-width: 760px) {
+  .hero { grid-template-columns: minmax(0, 1fr); }
+  .hero-three { display: none; }
+}

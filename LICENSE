@@ -1,0 +1,12 @@
+Copyright (c) 2026 Johannes W. Kotze. All rights reserved.
+
+The code, text, design and images of this website are the work of
+Johannes W. Kotze. No permission is given to copy, modify, publish or
+redistribute them, in whole or in part, without written permission.
+You are welcome to look at the source to learn from it.
+
+Third-party parts keep their own licenses and are not covered above:
+  - three.js        (vendor/three/)        MIT License, see vendor/three/LICENSE
+  - ascii.rest      (vendor/ascii-rest/)   MIT License, see vendor/ascii-rest/LICENSE
+  - Share Tech Mono (assets/)              SIL Open Font License 1.1,
+                                           see assets/data-shareTechMonoLicense-ofl.txt

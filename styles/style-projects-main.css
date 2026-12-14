@@ -1,0 +1,147 @@
+/*
+┌──────────────────────────────────────────────────────────────┐
+│ FILE:      style-projects-main.css                           │
+│ PURPOSE:   the projects page as ls -la: aligned columns, a   │
+│            highlighted row on hover, the README that opens   │
+│            under a row, and the under-construction notice    │
+│ LOADED BY: index.html, after style-info-main.css             │
+│ USES:      colour variables, .art-fit, the .open class (set  │
+│            by script-buildProjects-main.js)                  │
+│ PROVIDES:  .ls-list, .ls-row, .ls-item, .readme,             │
+│            .construction                                     │
+└──────────────────────────────────────────────────────────────┘
+*/
+
+/*
+┌──────────────────────────────────────────────────────────────┐
+│ CONFIG                                                       │
+│ COLUMNS: perms, owner, size, date, name, note, mark.         │
+└──────────────────────────────────────────────────────────────┘
+*/
+:root {
+  --LS_COLUMNS:  11ch 11ch 6ch 7ch minmax(0, 1fr) auto 2ch;
+  --README_ART:  11em;
+  --README_H:    10em;
+}
+
+/*
+┌──────────────────────────────────────────────────────────────┐
+│ ROWS                                                         │
+└──────────────────────────────────────────────────────────────┘
+*/
+.ls-total { margin-bottom: 4px; }
+
+/*
+┌──────────────────────────────────────────────────────────────┐
+│ UNDER CONSTRUCTION                                           │
+│ A strip of caution tape over the notice, while there are no  │
+│ featured projects.                                           │
+└──────────────────────────────────────────────────────────────┘
+*/
+.construction { margin: 4px 0 8px; }
+
+.construction-tape {
+  overflow: hidden;
+  white-space: pre;
+  padding: 2px 0;
+  background: var(--ACCENT);
+  color: var(--BG);
+  font-weight: bold;
+  letter-spacing: 0.08em;
+}
+
+.construction-line { margin: 10px 0 0; color: var(--MUTED); }
+.construction-line:first-of-type { color: var(--FG); }
+
+.ls-row {
+  display: grid;
+  grid-template-columns: var(--LS_COLUMNS);
+  gap: 0 14px;
+  width: 100%;
+  padding: 3px 6px;
+  margin: 0 -6px;
+  color: var(--FG);
+  background: none;
+  border: 0;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.ls-row span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.ls-perms, .ls-owner, .ls-size, .ls-date { color: var(--MUTED); }
+.ls-name { color: var(--ACCENT); font-weight: bold; }
+.ls-note { color: var(--MUTED); }
+.ls-mark { color: var(--ACCENT); text-align: right; }
+
+.ls-row:hover,
+.ls-row:focus-visible,
+.ls-item.open > .ls-row {
+  background: var(--ACCENT);
+  outline: none;
+}
+
+.ls-row:hover span,
+.ls-row:focus-visible span,
+.ls-item.open > .ls-row span { color: var(--BG); }
+
+/*
+┌──────────────────────────────────────────────────────────────┐
+│ README                                                       │
+│ Hidden until the row opens; prints in under it with a rule   │
+│ down the left like a quoted file.                            │
+└──────────────────────────────────────────────────────────────┘
+*/
+.readme {
+  display: none;
+  grid-template-columns: var(--README_ART) minmax(0, 1fr);
+  gap: 24px;
+  margin: 10px 0 16px 2ch;
+  padding: 6px 0 6px 18px;
+  border-left: 2px solid var(--ACCENT_DIM);
+}
+
+.ls-item.open .readme {
+  display: grid;
+  animation: print 500ms steps(8) both;
+}
+
+@keyframes print {
+  from { clip-path: inset(0 0 100% 0); }
+  to   { clip-path: inset(0 0 0 0); }
+}
+
+.readme-art {
+  height: var(--README_H);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.readme-name { color: var(--MUTED); font-size: 0.85em; }
+
+.readme-title {
+  margin: 4px 0 10px;
+  font-family: inherit;
+  font-size: 1.5em;
+  color: var(--FG);
+}
+
+.readme-text p { margin: 0 0 8px; }
+
+.readme-tags { color: var(--ACCENT); font-size: 0.9em; }
+
+.readme-link { display: inline-block; margin-top: 4px; }
+
+/*
+┌──────────────────────────────────────────────────────────────┐
+│ PHONES                                                       │
+│ Only name and mark stay in a row; README stacks.             │
+└──────────────────────────────────────────────────────────────┘
+*/
+@media (max-width: 760px) {
+  :root { --LS_COLUMNS: minmax(0, 1fr) 2ch; }
+  .ls-perms, .ls-owner, .ls-size, .ls-date, .ls-note { display: none; }
+  .readme, .ls-item.open .readme { grid-template-columns: minmax(0, 1fr); }
+}
