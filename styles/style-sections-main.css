@@ -1,0 +1,189 @@
+/*
+┌──────────────────────────────────────────────────────────────┐
+│ FILE:      style-sections-main.css                           │
+│ PURPOSE:   makes each section a full-screen "page": snap     │
+│            scrolling, the typed command line, the loader     │
+│            line, blocks that pop in, room for the status     │
+│            line                                              │
+│ LOADED BY: index.html, after style-base-main.css             │
+│ USES:      colour variables, --STATUS_H, .pop and .loader    │
+│            (set by script-popReveal-effect.js)               │
+│ PROVIDES:  .page, .cmd, .reveal, .loader                     │
+└──────────────────────────────────────────────────────────────┘
+*/
+
+/*
+┌──────────────────────────────────────────────────────────────┐
+│ CONFIG                                                       │
+│ SNAP: none, so the scroll-through zones scrub freely;        │
+│ "y proximity" would pull to page edges.                      │
+└──────────────────────────────────────────────────────────────┘
+*/
+:root {
+  --SNAP:         none;
+  --PAGE_TOTAL:   "04";
+  --PAGE_PAD_Y:   72px;
+  --POP_MS:       340ms;
+  --FLASH_MS:     600ms;
+  --CURSOR_MS:    1000ms;
+}
+
+/*
+┌──────────────────────────────────────────────────────────────┐
+│ SNAP SCROLLING                                               │
+└──────────────────────────────────────────────────────────────┘
+*/
+html {
+  scroll-snap-type: var(--SNAP);
+  scroll-behavior: smooth;
+}
+
+.page {
+  position: relative;
+  min-height: 100svh;
+  scroll-snap-align: start;
+  padding: var(--PAGE_PAD_Y) 0 calc(var(--STATUS_H) + var(--PAGE_PAD_Y));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  counter-increment: page;
+}
+
+main { counter-reset: page -1; }
+
+/*
+┌──────────────────────────────────────────────────────────────┐
+│ PAGE COUNTER                                                 │
+│ "[ 01 / 03 ]   WHOAMI" across the top of every page except   │
+│ the first, from its place and data-label. PAGE_TOTAL is the  │
+│ last page's number.                                          │
+└──────────────────────────────────────────────────────────────┘
+*/
+.page:not(:first-of-type)::before {
+  content: "[ " counter(page, decimal-leading-zero) " / " var(--PAGE_TOTAL) " ]\2003\2003" attr(data-label);
+  position: absolute;
+  top: 28px;
+  left: max(var(--DOC_PAD), (100% - var(--DOC_W)) / 2 + var(--DOC_PAD));
+  color: var(--MUTED);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: pre;
+}
+
+/*
+┌──────────────────────────────────────────────────────────────┐
+│ COMMAND LINE                                                 │
+│ Typed in by script-popReveal-effect.js the first time the    │
+│ page shows. The cursor blinks while typing and after the     │
+│ last command; .done stops it on earlier ones.                │
+└──────────────────────────────────────────────────────────────┘
+*/
+.cmd {
+  min-height: 1.6em;
+  margin: 0 0 22px;
+  color: var(--FG);
+}
+
+.cmd::before { content: "visitor@varagan77:~$ "; color: var(--ACCENT); }
+
+.cmd::after {
+  content: "▌";
+  color: var(--ACCENT);
+  animation: blink var(--CURSOR_MS) steps(1) infinite;
+}
+
+.cmd.done:not(:last-of-type)::after { content: ""; }
+
+.cmd.sub { margin-top: 40px; }
+
+@keyframes blink { 50% { opacity: 0; } }
+
+/*
+┌──────────────────────────────────────────────────────────────┐
+│ POP                                                          │
+│ Once html.pop-ready is set (the pop script loaded), .reveal  │
+│ blocks wait hidden until script-popReveal-effect.js adds     │
+│ .pop: they snap in (stepped, like printed output) with       │
+│ a short accent flash behind them. The drift and the fade in  │
+│ both scroll directions are done per page by                  │
+│ script-colourJourney-scroll.js.                              │
+└──────────────────────────────────────────────────────────────┘
+*/
+html.pop-ready .reveal { visibility: hidden; position: relative; }
+
+html.pop-ready .reveal.pop {
+  visibility: visible;
+  animation: pop-in var(--POP_MS) linear, pop-flash var(--FLASH_MS) ease-out;
+}
+
+@keyframes pop-in {
+  0%   { clip-path: inset(0 0 100% 0); }
+  100% { clip-path: inset(0 0 0 0); }
+}
+
+/*
+┌──────────────────────────────────────────────────────────────┐
+│ PRINT-HEAD SWEEP                                             │
+│ The ASCII line (▓▒░) that runs down a block as it prints in, │
+│ added and removed by script-popReveal-effect.js.             │
+└──────────────────────────────────────────────────────────────┘
+*/
+.pop-sweep {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1.2em;
+  overflow: hidden;
+  white-space: pre;
+  font-family: var(--ART_FONT);
+  line-height: 1.2em;
+  color: var(--ACCENT);
+  text-shadow: 0 0 8px var(--GLOW);
+  transform: translateY(-100%);
+  pointer-events: none;
+  animation: pop-sweep var(--POP_MS) linear forwards;
+}
+
+@keyframes pop-sweep {
+  0%   { top: 0; opacity: 1; }
+  85%  { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+
+@keyframes pop-flash {
+  0%   { background-color: var(--GLOW); }
+  100% { background-color: transparent; }
+}
+
+/*
+┌──────────────────────────────────────────────────────────────┐
+│ LOADER                                                       │
+│ The "loading name ▓▓▓░░░ ok" line under a page's first       │
+│ command.                                                     │
+└──────────────────────────────────────────────────────────────┘
+*/
+.loader {
+  margin: -14px 0 22px;
+  color: var(--MUTED);
+  white-space: pre;
+}
+
+.loader.done { color: var(--ACCENT_DIM); }
+
+@media (prefers-reduced-motion: reduce) {
+  html.pop-ready .reveal, html.pop-ready .reveal.pop { visibility: visible; animation: none; }
+  html { scroll-behavior: auto; }
+}
+
+/*
+┌──────────────────────────────────────────────────────────────┐
+│ PHONES                                                       │
+│ No snapping: a light, plain scroll.                          │
+└──────────────────────────────────────────────────────────────┘
+*/
+@media (max-width: 760px) {
+  html { scroll-snap-type: none; }
+  .page { min-height: auto; }
+}

@@ -1,52 +1,127 @@
 /*
 ┌──────────────────────────────────────────────────────────────┐
 │ FILE:      style-base-main.css                               │
-│ PURPOSE:   the font, page reset, body, matrix canvas and     │
-│            desktop area                                      │
-│ LOADED BY: index.html, first style                           │
-│ USES:      --FONT, --BG, --TASKBAR_HEIGHT                    │
-│            (script-applyTheme-main.js),                      │
+│ PURPOSE:   font, page colours, the .doc column every page    │
+│            sits in, links, dotted leaders and shared ASCII   │
+│            text rules                                        │
+│ LOADED BY: index.html, after style-themes-main.css           │
+│ USES:      colour variables from style-themes-main.css,      │
 │            assets/asset-fontShareTechMono-main.woff2         │
-│ PROVIDES:  base layout for every other style file            │
+│ PROVIDES:  --UI_FONT, --ART_FONT, --DOC_W, .doc, .dim,       │
+│            .leader, .art-fit                                 │
 └──────────────────────────────────────────────────────────────┘
 */
 
 /*
 ┌──────────────────────────────────────────────────────────────┐
-│ FONT                                                         │
-│ Share Tech Mono, hosted in assets/ (licence:                 │
-│ data-shareTechMonoLicense-ofl.txt).                          │
+│ CONFIG                                                       │
 └──────────────────────────────────────────────────────────────┘
 */
-@font-face {
-  font-family: 'Share Tech Mono';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url('../assets/asset-fontShareTechMono-main.woff2') format('woff2');
+:root {
+  --UI_FONT:   "Share Tech Mono", ui-monospace, Consolas, monospace;
+  --ART_FONT:  Consolas, ui-monospace, "Cascadia Mono", Menlo, monospace;
+  --BASE_SIZE: 16px;
+  --PAGE_TEXT: 16px;
+  --DOC_W:     1480px;
+  --DOC_PAD:   clamp(18px, 5vw, 90px);
+  --FADE_MS:   400ms;
 }
 
 /*
 ┌──────────────────────────────────────────────────────────────┐
-│ RESET AND BODY                                               │
+│ FONT                                                         │
+│ Share Tech Mono, self-hosted (OFL, licence in assets/).      │
 └──────────────────────────────────────────────────────────────┘
 */
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { width: 100%; height: 100%; overflow: hidden; font-family: var(--FONT); background: var(--BG); }
+@font-face {
+  font-family: "Share Tech Mono";
+  src: url("../assets/asset-fontShareTechMono-main.woff2") format("woff2");
+  font-display: swap;
+}
 
 /*
 ┌──────────────────────────────────────────────────────────────┐
-│ MATRIX CANVAS                                                │
+│ PAGE                                                         │
 └──────────────────────────────────────────────────────────────┘
 */
-#matrix { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: var(--BG);
+  color: var(--FG);
+  font-family: var(--UI_FONT);
+  font-size: var(--BASE_SIZE);
+  line-height: 1.55;
+  transition: background var(--FADE_MS), color var(--FADE_MS);
+}
+
+::selection { background: var(--ACCENT); color: var(--BG); }
+
+a { color: var(--ACCENT); text-underline-offset: 3px; }
+a:hover { color: var(--ACCENT_2); }
+
+button { font: inherit; }
+
+:focus-visible { outline: 1px dashed var(--ACCENT); outline-offset: 2px; }
+
+.dim { color: var(--MUTED); }
+
+.copyright { margin: 48px 0 0; font-size: 0.8em; }
 
 /*
 ┌──────────────────────────────────────────────────────────────┐
-│ DESKTOP                                                      │
+│ DOC COLUMN                                                   │
+│ Every page's content: one left-aligned column, like text on  │
+│ a screen, wide enough for two-sided layouts. Inside a page   │
+│ it runs at PAGE_TEXT.                                        │
 └──────────────────────────────────────────────────────────────┘
 */
-#desktop {
-  position: fixed; inset: 0; bottom: var(--TASKBAR_HEIGHT);
-  z-index: 1; overflow: hidden;
+.doc {
+  width: 100%;
+  max-width: var(--DOC_W);
+  margin: 0 auto;
+  padding: 0 var(--DOC_PAD);
+}
+
+.page .doc { font-size: var(--PAGE_TEXT); }
+
+/*
+┌──────────────────────────────────────────────────────────────┐
+│ DOTTED LEADER                                                │
+│ label . . . . . . value; stretches to fill a flex row.       │
+└──────────────────────────────────────────────────────────────┘
+*/
+.leader {
+  flex: 1;
+  min-width: 16px;
+  border-bottom: 2px dotted var(--ACCENT_DIM);
+  transform: translateY(-5px);
+}
+
+/*
+┌──────────────────────────────────────────────────────────────┐
+│ ASCII TEXT                                                   │
+│ Every piece draws into a <pre> in the accent colour, so a    │
+│ theme change recolours it with no redraw. Font size is set   │
+│ by fitPre (script-asciiGallery-mount.js) to fit the box.     │
+└──────────────────────────────────────────────────────────────┘
+*/
+.art-fit {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.art-fit pre,
+#hero-three,
+.rogue-pre {
+  margin: 0;
+  font-family: var(--ART_FONT);
+  line-height: 1.15;
+  letter-spacing: 0;
+  white-space: pre;
+  font-variant-ligatures: none;
+  color: var(--ACCENT);
+  overflow: hidden;
+  transition: color var(--FADE_MS);
 }
