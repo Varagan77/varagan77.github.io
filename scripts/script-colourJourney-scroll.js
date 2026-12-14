@@ -219,7 +219,8 @@ function fadePages(PAGES, STILL) {
 */
 export function setupColourJourney() {
   const PAGES = Array.from(document.querySelectorAll(JOURNEY_CONFIG.PAGE_SELECTOR));
-  const ZONES = Array.from(document.querySelectorAll(JOURNEY_CONFIG.ZONE_SELECTOR));
+  const ZONES = Array.from(document.querySelectorAll(JOURNEY_CONFIG.ZONE_SELECTOR))
+    .filter(function (ZONE) { return ZONE.offsetHeight > 0; });
   if (!PAGES.length) return;
   const STILL_QUERY = matchMedia("(prefers-reduced-motion: reduce)");
   const PALETTES = loadPalettes(PAGES, document.documentElement.dataset.mode);

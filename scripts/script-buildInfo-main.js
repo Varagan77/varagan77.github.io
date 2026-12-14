@@ -57,6 +57,24 @@ function manBar(CLASS_NAME, LEFT, MIDDLE, RIGHT) {
 
 /*
 ┌──────────────────────────────────────────────────────────────┐
+│ BUILD_SYNOPSIS                                               │
+│ The synopsis with each word kept whole, so a narrow screen   │
+│ wraps between "[--hire]" and "[--internship]", never inside. │
+│ Called by: buildInfo.                                        │
+│ Calls:     makeElement.                                      │
+└──────────────────────────────────────────────────────────────┘
+*/
+function buildSynopsis() {
+  const LINE = makeElement("p", "man-synopsis");
+  MAN_DATA.SYNOPSIS.split(" ").forEach(function (WORD, INDEX) {
+    if (INDEX) LINE.append(" ");
+    LINE.append(makeElement("span", "man-word", WORD));
+  });
+  return LINE;
+}
+
+/*
+┌──────────────────────────────────────────────────────────────┐
 │ BUILD_OPTIONS                                                │
 │ Skills as command-line flags, each with its items as small   │
 │ tags: --code  C#  C++  Python ...                            │
@@ -128,8 +146,8 @@ function buildContact() {
 │ top, then two columns (skills / status and contact), then    │
 │ the footer.                                                  │
 │ Called by: script-main-run.js.                               │
-│ Calls:     manBar, manSection, buildOptions, buildStatus,    │
-│            buildContact, makeElement.                        │
+│ Calls:     manBar, manSection, buildSynopsis, buildOptions,  │
+│            buildStatus, buildContact, makeElement.           │
 └──────────────────────────────────────────────────────────────┘
 */
 export function buildInfo() {
@@ -147,7 +165,7 @@ export function buildInfo() {
   PAGE.append(
     manBar("man-head reveal", MAN_DATA.TITLE, MAN_DATA.MANUAL, MAN_DATA.TITLE),
     manSection("NAME", makeElement("p", "man-name", MAN_DATA.NAME)),
-    manSection("SYNOPSIS", makeElement("p", "man-synopsis", MAN_DATA.SYNOPSIS)),
+    manSection("SYNOPSIS", buildSynopsis()),
     COLUMNS,
     manBar("man-foot reveal", MAN_DATA.VERSION, MAN_DATA.DATE, MAN_DATA.TITLE)
   );

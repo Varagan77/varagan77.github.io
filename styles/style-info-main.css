@@ -89,6 +89,8 @@
 
 .man-synopsis { color: var(--FG); font-weight: bold; }
 
+.man-word { white-space: nowrap; }
+
 /*
 ┌──────────────────────────────────────────────────────────────┐
 │ PAIRS (status)                                               │
