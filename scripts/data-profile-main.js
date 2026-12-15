@@ -55,7 +55,8 @@ export const WHOAMI_DATA = {
 │ The info page: highlights only, from the CV, the live site   │
 │ and the GitHub profile (no private details: no ID, address,  │
 │ birth date or phone numbers). OPTIONS: skills as flags with  │
-│ their items. CONTACT: shown in full, as links.               │
+│ their items. CONTACT: email only, for recruiters. PROFILE:   │
+│ public profiles. Both shown in full, as links.               │
 └──────────────────────────────────────────────────────────────┘
 */
 export const MAN_DATA = {
@@ -66,18 +67,19 @@ export const MAN_DATA = {
   NAME:     "Johannes W. Kotze - BSc IT student, backend, systems & app development",
   SYNOPSIS: "varagan77 [--hire] [--internship] [--junior] <backend | systems | apps>",
   OPTIONS: [
-    { FLAG: "--code",  ITEMS: ["C#", "C++", "Python", "Java", "SQL", "Lua"] },
-    { FLAG: "--web",   ITEMS: ["JavaScript", "TypeScript", "React", "Astro", "HTML", "CSS"] },
-    { FLAG: "--tools", ITEMS: ["Git", "Linux", "Godot", "Unity", "VS Code", "Vim"] },
-  ],
+    { FLAG: "--code",  ITEMS: ["C#", "Python", "SQL"] },
+    { FLAG: "--web",   ITEMS: ["JavaScript", "HTML", "CSS"] },
+    { FLAG: "--tools", ITEMS: ["Git", "MySQL"] },  ],
   STATUS: [
     { LABEL: "STUDY",     VALUE: "BSc IT, Eduvos" },
     { LABEL: "GRADUATES", VALUE: "December 2027" },
-    { LABEL: "BASED",     VALUE: "Bloemfontein, SA" },
+    { LABEL: "BASED",     VALUE: "ZA, Free State, Bloemfontein" },
     { LABEL: "SPEAKS",    VALUE: "English, Afrikaans" },
   ],
   CONTACT: [
     { LABEL: "EMAIL",  TEXT: "johanneswillemkotze@gmail.com", HREF: "mailto:johanneswillemkotze@gmail.com" },
+  ],
+  PROFILE: [
     { LABEL: "GITHUB", TEXT: "github.com/Varagan77",          HREF: "https://github.com/Varagan77" },
   ],
 };

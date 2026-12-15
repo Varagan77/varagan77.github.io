@@ -4,7 +4,7 @@
 │ PURPOSE:   builds the info page as a short manual page of    │
 │            highlights a skimmer can take in at a glance:     │
 │            NAME, SYNOPSIS, then OPTIONS (skills) beside      │
-│            STATUS + CONTACT (full email and GitHub)          │
+│            STATUS + CONTACT (email) + PROFILE (GitHub)       │
 │ LOADED BY: script-main-run.js (ES module import)             │
 │ USES:      MAN_DATA (data-profile-main.js), makeElement,     │
 │            #man-page                                         │
@@ -112,16 +112,17 @@ function buildStatus() {
 
 /*
 ┌──────────────────────────────────────────────────────────────┐
-│ BUILD_CONTACT                                                │
+│ BUILD_LINKS                                                  │
 │ LABEL    full address, as a link. Only https and mailto      │
-│ become links; https ones open in a new tab.                  │
+│ become links; https ones open in a new tab. Used for both    │
+│ CONTACT and PROFILE.                                         │
 │ Called by: buildInfo.                                        │
 │ Calls:     makeElement.                                      │
 └──────────────────────────────────────────────────────────────┘
 */
-function buildContact() {
+function buildLinks(ITEMS) {
   const LIST = makeElement("dl", "man-pairs man-contact");
-  MAN_DATA.CONTACT.forEach(function (ITEM) {
+  ITEMS.forEach(function (ITEM) {
     const VALUE = makeElement("dd", "");
     if (/^(https:|mailto:)/.test(ITEM.HREF)) {
       const LINK = makeElement("a", "man-link", ITEM.TEXT);
@@ -147,7 +148,7 @@ function buildContact() {
 │ the footer.                                                  │
 │ Called by: script-main-run.js.                               │
 │ Calls:     manBar, manSection, buildSynopsis, buildOptions,  │
-│            buildStatus, buildContact, makeElement.           │
+│            buildStatus, buildLinks, makeElement.             │
 └──────────────────────────────────────────────────────────────┘
 */
 export function buildInfo() {
@@ -159,7 +160,8 @@ export function buildInfo() {
   MAIN.append(manSection("OPTIONS", buildOptions()));
   SIDE.append(
     manSection("STATUS", buildStatus()),
-    manSection("CONTACT", buildContact())
+    manSection("CONTACT", buildLinks(MAN_DATA.CONTACT)),
+    manSection("PROFILE", buildLinks(MAN_DATA.PROFILE))
   );
   COLUMNS.append(MAIN, SIDE);
   PAGE.append(
